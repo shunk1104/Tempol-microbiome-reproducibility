@@ -1,0 +1,8 @@
+Static public-repository audit
+Thu Dec  3 18:00:50 UTC 2026
+
+Forbidden pattern scan:
+PASS: no forbidden patterns found
+
+R runtime:
+Rscript not available in this container

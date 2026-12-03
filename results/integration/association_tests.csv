@@ -1,0 +1,5 @@
+"analysis","method","estimate","p_value"
+"Bray vs standardized day-62 relative-weight effect","Spearman",-0.314285714285714,0.544093294460641
+"Bray vs standardized day-62 relative-weight effect","Pearson",-0.529513519908382,0.279963429840248
+"Aitchison vs standardized day-62 relative-weight effect","Spearman",-0.0857142857142857,0.871743440233237
+"Aitchison vs proportional suppression of Control weight gain","Spearman",-0.257142857142857,0.622787172011662

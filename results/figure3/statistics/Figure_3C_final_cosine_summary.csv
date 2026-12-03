@@ -1,0 +1,4 @@
+"comparison","estimate","lower_95","upper_95","bootstrap_p_two_sided"
+"A versus SPF facilities",0.628158129658147,0.417427215021047,0.676094345064945,NA
+"Among SPF facilities B-F",0.821661154961012,0.69612014884539,0.824722824330475,NA
+"SPF similarity minus A similarity",0.193503025302865,0.0846561646473194,0.35790986366698,0

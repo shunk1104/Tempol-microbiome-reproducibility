@@ -1,0 +1,2 @@
+"comparison","estimate","bootstrap_lower_95","bootstrap_upper_95","permutation_p_one_sided","permutation_p_two_sided","bootstrap_iterations","permutation_iterations"
+"A distinctiveness minus mean(B-F)",19.5018223305943,14.7988564985407,24.715061492095,0.00119994000299985,0.00119994000299985,20000,20000

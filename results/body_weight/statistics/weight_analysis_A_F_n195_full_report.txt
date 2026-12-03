@@ -1,0 +1,419 @@
+$sessionInfo
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS Tahoe 26.7.3
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] splines   stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+[1] emmeans_2.0.4  lmerTest_3.2-1 lme4_2.0-6     Matrix_1.7-5   ggplot2_4.0.3 
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6        dplyr_1.2.1         compiler_4.6.0     
+ [4] tidyselect_1.2.1    Rcpp_1.1.2          parallel_4.6.0     
+ [7] pbkrtest_0.5.5      tidyr_1.3.2         textshaping_1.0.5  
+[10] systemfonts_1.3.2   scales_1.4.0        boot_1.3-32        
+[13] coda_0.19-4.1       lattice_0.22-9      R6_2.6.1           
+[16] generics_0.1.4      backports_1.5.1     rbibutils_2.4.1    
+[19] MASS_7.3-65         tibble_3.3.1        nloptr_2.2.1       
+[22] minqa_1.2.8         pillar_1.11.1       RColorBrewer_1.1-3 
+[25] rlang_1.3.0         broom_1.0.13        S7_0.2.2           
+[28] estimability_2.0.0  cli_3.6.6           withr_3.0.3        
+[31] magrittr_2.0.5      Rdpack_2.6.6        grid_4.6.0         
+[34] xtable_1.8-8        mvtnorm_1.4-2       lifecycle_1.0.5    
+[37] nlme_3.1-169        reformulas_0.4.4    vctrs_0.7.3        
+[40] glue_1.8.1          farver_2.1.2        numDeriv_2016.8-1.1
+[43] ragg_1.5.2          purrr_1.2.2         tools_4.6.0        
+[46] pkgconfig_2.0.3    
+
+$source_analysis_object
+[1] "/Users/kishimotosk/Downloads/Tempol_microbiome_reproducibility_public_final/data/processed/Tempol_facility_analysis_data_ASV_A_F_n195.rds"
+
+$A_F_absolute_model
+Linear mixed model fit by maximum likelihood . t-tests use Satterthwaite's
+  method [lmerModLmerTest]
+Formula: cage_mean_weight_g ~ baseline_centered + facility * treatment *  
+    ns(time_scaled, df = 3) + (1 + time_scaled | cage_id)
+   Data: model_data
+Control: lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e+05))
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    523.2     747.0    -208.6     417.2       451 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-6.4444 -0.5936 -0.0019  0.5630  2.5694 
+
+Random effects:
+ Groups   Name        Variance Std.Dev. Corr 
+ cage_id  (Intercept) 0.05858  0.2420        
+          time_scaled 0.02139  0.1463   0.29 
+ Residual             0.11247  0.3354        
+Number of obs: 504, groups:  cage_id, 36
+
+Fixed effects:
+                                               Estimate Std. Error        df
+(Intercept)                                    20.30321    0.06862 115.96154
+baseline_centered                               0.57750    0.07393  35.68129
+facility1                                      -0.73861    0.13208  64.71362
+facility2                                       0.45094    0.20826 102.89716
+facility3                                      -0.80467    0.15293 114.22726
+facility4                                       0.33029    0.13491  71.88462
+facility5                                       0.06547    0.17502 114.05239
+treatment1                                      0.07606    0.07125 107.11981
+ns(time_scaled, df = 3)1                        3.71719    0.06525 360.09384
+ns(time_scaled, df = 3)2                        7.27705    0.13417 353.31522
+ns(time_scaled, df = 3)3                        5.00355    0.06075  82.31398
+facility1:treatment1                            0.62095    0.13673  63.10011
+facility2:treatment1                           -0.32183    0.18070 153.71556
+facility3:treatment1                           -0.09568    0.17896  83.76418
+facility4:treatment1                            0.09251    0.13484  71.91994
+facility5:treatment1                           -0.08823    0.16610 130.17992
+facility1:ns(time_scaled, df = 3)1              0.09861    0.14761 365.83775
+facility2:ns(time_scaled, df = 3)1              0.59658    0.14727 364.72035
+facility3:ns(time_scaled, df = 3)1              0.62910    0.15828 397.03165
+facility4:ns(time_scaled, df = 3)1             -0.04401    0.13949 336.31816
+facility5:ns(time_scaled, df = 3)1             -0.72987    0.14099 342.16330
+facility1:ns(time_scaled, df = 3)2             -0.82397    0.24099 224.92292
+facility2:ns(time_scaled, df = 3)2              0.09417    0.33983 408.46481
+facility3:ns(time_scaled, df = 3)2              0.58076    0.32104 385.75552
+facility4:ns(time_scaled, df = 3)2              0.52763    0.24707 239.87968
+facility5:ns(time_scaled, df = 3)2              0.07574    0.31813 381.72752
+facility1:ns(time_scaled, df = 3)3             -0.74196    0.11925  49.91907
+facility2:ns(time_scaled, df = 3)3              1.14398    0.12628  62.39537
+facility3:ns(time_scaled, df = 3)3              0.53979    0.18846 237.04012
+facility4:ns(time_scaled, df = 3)3             -0.09261    0.12083  52.56850
+facility5:ns(time_scaled, df = 3)3             -0.62157    0.12334  56.94938
+treatment1:ns(time_scaled, df = 3)1             1.11939    0.06525 360.09384
+treatment1:ns(time_scaled, df = 3)2             2.20096    0.13417 353.31522
+treatment1:ns(time_scaled, df = 3)3             2.04308    0.06075  82.31398
+facility1:treatment1:ns(time_scaled, df = 3)1  -0.97378    0.14761 365.83775
+facility2:treatment1:ns(time_scaled, df = 3)1   0.01387    0.14727 364.72035
+facility3:treatment1:ns(time_scaled, df = 3)1   0.69583    0.15828 397.03165
+facility4:treatment1:ns(time_scaled, df = 3)1   0.20503    0.13949 336.31816
+facility5:treatment1:ns(time_scaled, df = 3)1   0.17090    0.14099 342.16330
+facility1:treatment1:ns(time_scaled, df = 3)2  -2.16088    0.24099 224.92292
+facility2:treatment1:ns(time_scaled, df = 3)2   0.28143    0.33983 408.46481
+facility3:treatment1:ns(time_scaled, df = 3)2   1.03555    0.32104 385.75552
+facility4:treatment1:ns(time_scaled, df = 3)2   0.08834    0.24707 239.87968
+facility5:treatment1:ns(time_scaled, df = 3)2   0.30416    0.31813 381.72752
+facility1:treatment1:ns(time_scaled, df = 3)3  -1.16718    0.11925  49.91907
+facility2:treatment1:ns(time_scaled, df = 3)3   0.33422    0.12628  62.39537
+facility3:treatment1:ns(time_scaled, df = 3)3   0.56049    0.18846 237.04012
+facility4:treatment1:ns(time_scaled, df = 3)3   0.21297    0.12083  52.56850
+facility5:treatment1:ns(time_scaled, df = 3)3  -0.07027    0.12334  56.94938
+                                              t value Pr(>|t|)    
+(Intercept)                                   295.892  < 2e-16 ***
+baseline_centered                               7.812 3.10e-09 ***
+facility1                                      -5.592 4.85e-07 ***
+facility2                                       2.165 0.032673 *  
+facility3                                      -5.262 6.75e-07 ***
+facility4                                       2.448 0.016798 *  
+facility5                                       0.374 0.709022    
+treatment1                                      1.068 0.288142    
+ns(time_scaled, df = 3)1                       56.965  < 2e-16 ***
+ns(time_scaled, df = 3)2                       54.236  < 2e-16 ***
+ns(time_scaled, df = 3)3                       82.365  < 2e-16 ***
+facility1:treatment1                            4.541 2.58e-05 ***
+facility2:treatment1                           -1.781 0.076892 .  
+facility3:treatment1                           -0.535 0.594333    
+facility4:treatment1                            0.686 0.494849    
+facility5:treatment1                           -0.531 0.596173    
+facility1:ns(time_scaled, df = 3)1              0.668 0.504522    
+facility2:ns(time_scaled, df = 3)1              4.051 6.24e-05 ***
+facility3:ns(time_scaled, df = 3)1              3.975 8.37e-05 ***
+facility4:ns(time_scaled, df = 3)1             -0.315 0.752589    
+facility5:ns(time_scaled, df = 3)1             -5.177 3.86e-07 ***
+facility1:ns(time_scaled, df = 3)2             -3.419 0.000746 ***
+facility2:ns(time_scaled, df = 3)2              0.277 0.781823    
+facility3:ns(time_scaled, df = 3)2              1.809 0.071224 .  
+facility4:ns(time_scaled, df = 3)2              2.136 0.033729 *  
+facility5:ns(time_scaled, df = 3)2              0.238 0.811943    
+facility1:ns(time_scaled, df = 3)3             -6.222 9.94e-08 ***
+facility2:ns(time_scaled, df = 3)3              9.059 5.57e-13 ***
+facility3:ns(time_scaled, df = 3)3              2.864 0.004556 ** 
+facility4:ns(time_scaled, df = 3)3             -0.766 0.446876    
+facility5:ns(time_scaled, df = 3)3             -5.040 5.04e-06 ***
+treatment1:ns(time_scaled, df = 3)1            17.154  < 2e-16 ***
+treatment1:ns(time_scaled, df = 3)2            16.404  < 2e-16 ***
+treatment1:ns(time_scaled, df = 3)3            33.632  < 2e-16 ***
+facility1:treatment1:ns(time_scaled, df = 3)1  -6.597 1.47e-10 ***
+facility2:treatment1:ns(time_scaled, df = 3)1   0.094 0.925017    
+facility3:treatment1:ns(time_scaled, df = 3)1   4.396 1.42e-05 ***
+facility4:treatment1:ns(time_scaled, df = 3)1   1.470 0.142533    
+facility5:treatment1:ns(time_scaled, df = 3)1   1.212 0.226307    
+facility1:treatment1:ns(time_scaled, df = 3)2  -8.967  < 2e-16 ***
+facility2:treatment1:ns(time_scaled, df = 3)2   0.828 0.408071    
+facility3:treatment1:ns(time_scaled, df = 3)2   3.226 0.001364 ** 
+facility4:treatment1:ns(time_scaled, df = 3)2   0.358 0.720989    
+facility5:treatment1:ns(time_scaled, df = 3)2   0.956 0.339624    
+facility1:treatment1:ns(time_scaled, df = 3)3  -9.788 3.35e-13 ***
+facility2:treatment1:ns(time_scaled, df = 3)3   2.647 0.010279 *  
+facility3:treatment1:ns(time_scaled, df = 3)3   2.974 0.003243 ** 
+facility4:treatment1:ns(time_scaled, df = 3)3   1.763 0.083794 .  
+facility5:treatment1:ns(time_scaled, df = 3)3  -0.570 0.571083    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+$A_F_relative_model
+Linear mixed model fit by maximum likelihood . t-tests use Satterthwaite's
+  method [lmerModLmerTest]
+Formula: relative_weight ~ facility * treatment * ns(time_scaled, df = 3) +  
+    (1 + time_scaled | cage_id)
+   Data: model_data
+Control: lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e+05))
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+  -2386.7   -2167.1    1245.3   -2490.7       452 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-6.2320 -0.6195 -0.0166  0.5820  2.6846 
+
+Random effects:
+ Groups   Name        Variance  Std.Dev. Corr 
+ cage_id  (Intercept) 0.0005334 0.02309       
+          time_scaled 0.0002815 0.01678  0.87 
+ Residual             0.0003174 0.01782       
+Number of obs: 504, groups:  cage_id, 36
+
+Fixed effects:
+                                                Estimate Std. Error         df
+(Intercept)                                    1.083e+00  4.934e-03  6.202e+01
+facility1                                     -4.736e-02  1.019e-02  4.540e+01
+facility2                                      7.308e-02  1.185e-02  8.143e+01
+facility3                                     -4.597e-02  1.101e-02  6.151e+01
+facility4                                      1.248e-02  1.032e-02  4.773e+01
+facility5                                     -2.129e-02  1.137e-02  6.958e+01
+treatment1                                     1.212e-02  4.934e-03  6.202e+01
+ns(time_scaled, df = 3)1                       2.004e-01  3.685e-03  2.565e+02
+ns(time_scaled, df = 3)2                       3.915e-01  7.589e-03  2.495e+02
+ns(time_scaled, df = 3)3                       2.707e-01  3.794e-03  6.188e+01
+facility1:treatment1                           1.814e-02  1.019e-02  4.540e+01
+facility2:treatment1                           4.475e-03  1.185e-02  8.143e+01
+facility3:treatment1                          -3.747e-02  1.101e-02  6.151e+01
+facility4:treatment1                           6.349e-03  1.032e-02  4.773e+01
+facility5:treatment1                           6.226e-03  1.137e-02  6.958e+01
+facility1:ns(time_scaled, df = 3)1             1.378e-04  8.325e-03  2.627e+02
+facility2:ns(time_scaled, df = 3)1             5.449e-02  8.308e-03  2.615e+02
+facility3:ns(time_scaled, df = 3)1             2.571e-02  8.861e-03  2.997e+02
+facility4:ns(time_scaled, df = 3)1            -3.651e-03  7.920e-03  2.329e+02
+facility5:ns(time_scaled, df = 3)1            -4.543e-02  7.995e-03  2.385e+02
+facility1:ns(time_scaled, df = 3)2            -5.176e-02  1.406e-02  1.461e+02
+facility2:ns(time_scaled, df = 3)2             4.702e-02  1.897e-02  3.152e+02
+facility3:ns(time_scaled, df = 3)2             1.739e-02  1.802e-02  2.855e+02
+facility4:ns(time_scaled, df = 3)2             2.513e-02  1.436e-02  1.562e+02
+facility5:ns(time_scaled, df = 3)2            -1.205e-02  1.788e-02  2.807e+02
+facility1:ns(time_scaled, df = 3)3            -4.696e-02  7.749e-03  4.345e+01
+facility2:ns(time_scaled, df = 3)3             9.571e-02  8.057e-03  5.065e+01
+facility3:ns(time_scaled, df = 3)3             1.687e-02  1.096e-02  1.543e+02
+facility4:ns(time_scaled, df = 3)3            -7.996e-03  7.818e-03  4.500e+01
+facility5:ns(time_scaled, df = 3)3            -4.357e-02  7.928e-03  4.753e+01
+treatment1:ns(time_scaled, df = 3)1            6.236e-02  3.685e-03  2.565e+02
+treatment1:ns(time_scaled, df = 3)2            1.232e-01  7.589e-03  2.495e+02
+treatment1:ns(time_scaled, df = 3)3            1.135e-01  3.794e-03  6.188e+01
+facility1:treatment1:ns(time_scaled, df = 3)1 -5.747e-02  8.325e-03  2.627e+02
+facility2:treatment1:ns(time_scaled, df = 3)1  1.718e-02  8.308e-03  2.615e+02
+facility3:treatment1:ns(time_scaled, df = 3)1  2.188e-02  8.861e-03  2.997e+02
+facility4:treatment1:ns(time_scaled, df = 3)1  1.137e-02  7.920e-03  2.329e+02
+facility5:treatment1:ns(time_scaled, df = 3)1  9.621e-03  7.995e-03  2.385e+02
+facility1:treatment1:ns(time_scaled, df = 3)2 -1.259e-01  1.406e-02  1.461e+02
+facility2:treatment1:ns(time_scaled, df = 3)2  4.373e-02  1.897e-02  3.152e+02
+facility3:treatment1:ns(time_scaled, df = 3)2  2.616e-02  1.802e-02  2.855e+02
+facility4:treatment1:ns(time_scaled, df = 3)2  5.699e-03  1.436e-02  1.562e+02
+facility5:treatment1:ns(time_scaled, df = 3)2  1.922e-02  1.788e-02  2.807e+02
+facility1:treatment1:ns(time_scaled, df = 3)3 -7.047e-02  7.749e-03  4.345e+01
+facility2:treatment1:ns(time_scaled, df = 3)3  4.406e-02  8.057e-03  5.065e+01
+facility3:treatment1:ns(time_scaled, df = 3)3  9.118e-03  1.096e-02  1.543e+02
+facility4:treatment1:ns(time_scaled, df = 3)3  1.020e-02  7.818e-03  4.500e+01
+facility5:treatment1:ns(time_scaled, df = 3)3 -4.174e-03  7.928e-03  4.753e+01
+                                              t value Pr(>|t|)    
+(Intercept)                                   219.459  < 2e-16 ***
+facility1                                      -4.648 2.90e-05 ***
+facility2                                       6.166 2.56e-08 ***
+facility3                                      -4.175 9.54e-05 ***
+facility4                                       1.210 0.232268    
+facility5                                      -1.873 0.065309 .  
+treatment1                                      2.456 0.016873 *  
+ns(time_scaled, df = 3)1                       54.388  < 2e-16 ***
+ns(time_scaled, df = 3)2                       51.594  < 2e-16 ***
+ns(time_scaled, df = 3)3                       71.349  < 2e-16 ***
+facility1:treatment1                            1.780 0.081729 .  
+facility2:treatment1                            0.378 0.706744    
+facility3:treatment1                           -3.404 0.001175 ** 
+facility4:treatment1                            0.615 0.541293    
+facility5:treatment1                            0.548 0.585714    
+facility1:ns(time_scaled, df = 3)1              0.017 0.986810    
+facility2:ns(time_scaled, df = 3)1              6.559 2.88e-10 ***
+facility3:ns(time_scaled, df = 3)1              2.902 0.003982 ** 
+facility4:ns(time_scaled, df = 3)1             -0.461 0.645216    
+facility5:ns(time_scaled, df = 3)1             -5.683 3.84e-08 ***
+facility1:ns(time_scaled, df = 3)2             -3.680 0.000327 ***
+facility2:ns(time_scaled, df = 3)2              2.479 0.013699 *  
+facility3:ns(time_scaled, df = 3)2              0.965 0.335496    
+facility4:ns(time_scaled, df = 3)2              1.750 0.082094 .  
+facility5:ns(time_scaled, df = 3)2             -0.674 0.500742    
+facility1:ns(time_scaled, df = 3)3             -6.060 2.88e-07 ***
+facility2:ns(time_scaled, df = 3)3             11.879 2.95e-16 ***
+facility3:ns(time_scaled, df = 3)3              1.539 0.125931    
+facility4:ns(time_scaled, df = 3)3             -1.023 0.311879    
+facility5:ns(time_scaled, df = 3)3             -5.496 1.50e-06 ***
+treatment1:ns(time_scaled, df = 3)1            16.921  < 2e-16 ***
+treatment1:ns(time_scaled, df = 3)2            16.238  < 2e-16 ***
+treatment1:ns(time_scaled, df = 3)3            29.926  < 2e-16 ***
+facility1:treatment1:ns(time_scaled, df = 3)1  -6.904 3.79e-11 ***
+facility2:treatment1:ns(time_scaled, df = 3)1   2.068 0.039590 *  
+facility3:treatment1:ns(time_scaled, df = 3)1   2.469 0.014108 *  
+facility4:treatment1:ns(time_scaled, df = 3)1   1.436 0.152310    
+facility5:treatment1:ns(time_scaled, df = 3)1   1.203 0.229998    
+facility1:treatment1:ns(time_scaled, df = 3)2  -8.955 1.44e-15 ***
+facility2:treatment1:ns(time_scaled, df = 3)2   2.305 0.021800 *  
+facility3:treatment1:ns(time_scaled, df = 3)2   1.452 0.147735    
+facility4:treatment1:ns(time_scaled, df = 3)2   0.397 0.691984    
+facility5:treatment1:ns(time_scaled, df = 3)2   1.075 0.283143    
+facility1:treatment1:ns(time_scaled, df = 3)3  -9.094 1.29e-11 ***
+facility2:treatment1:ns(time_scaled, df = 3)3   5.468 1.40e-06 ***
+facility3:treatment1:ns(time_scaled, df = 3)3   0.832 0.406779    
+facility4:treatment1:ns(time_scaled, df = 3)3   1.304 0.198820    
+facility5:treatment1:ns(time_scaled, df = 3)3  -0.527 0.600944    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+$A_F_absolute_TypeIII
+Type III Analysis of Variance Table with Satterthwaite's method
+                                            Sum Sq Mean Sq NumDF   DenDF
+baseline_centered                             6.86    6.86     1  35.681
+facility                                      8.51    1.70     5  92.490
+treatment                                     0.13    0.13     1 107.120
+ns(time_scaled, df = 3)                    1176.34  392.11     3 237.719
+facility:treatment                            2.56    0.51     5  93.911
+facility:ns(time_scaled, df = 3)             26.46    1.76    15 218.177
+treatment:ns(time_scaled, df = 3)           163.41   54.47     3 237.719
+facility:treatment:ns(time_scaled, df = 3)   22.97    1.53    15 218.177
+                                             F value    Pr(>F)    
+baseline_centered                            61.0259 3.096e-09 ***
+facility                                     15.1274 7.676e-11 ***
+treatment                                     1.1396 0.2881426    
+ns(time_scaled, df = 3)                    3486.3939 < 2.2e-16 ***
+facility:treatment                            4.5530 0.0009224 ***
+facility:ns(time_scaled, df = 3)             15.6832 < 2.2e-16 ***
+treatment:ns(time_scaled, df = 3)           484.3122 < 2.2e-16 ***
+facility:treatment:ns(time_scaled, df = 3)   13.6137 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+$A_F_relative_TypeIII
+Type III Analysis of Variance Table with Satterthwaite's method
+                                            Sum Sq Mean Sq NumDF   DenDF
+facility                                   0.02318 0.00464     5  59.297
+treatment                                  0.00191 0.00191     1  62.021
+ns(time_scaled, df = 3)                    2.25712 0.75237     3 240.469
+facility:treatment                         0.00417 0.00083     5  59.297
+facility:ns(time_scaled, df = 3)           0.08503 0.00567    15 211.521
+treatment:ns(time_scaled, df = 3)          0.33280 0.11093     3 240.469
+facility:treatment:ns(time_scaled, df = 3) 0.05035 0.00336    15 211.521
+                                             F value    Pr(>F)    
+facility                                     14.6072 2.539e-09 ***
+treatment                                     6.0308   0.01687 *  
+ns(time_scaled, df = 3)                    2370.1796 < 2.2e-16 ***
+facility:treatment                            2.6260   0.03275 *  
+facility:ns(time_scaled, df = 3)             17.8569 < 2.2e-16 ***
+treatment:ns(time_scaled, df = 3)           349.4738 < 2.2e-16 ***
+facility:treatment:ns(time_scaled, df = 3)   10.5735 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+$A_F_day55
+facility = A:
+ contrast          estimate         SE    df   lower.CL  upper.CL t.ratio
+ Control - Tempol 0.1002762 0.03789228 54.72 0.02432965 0.1762227   2.646
+ p.value      p_holm analysis   
+  0.0106 0.010603390 A-F primary
+
+facility = B:
+ contrast          estimate         SE    df   lower.CL  upper.CL t.ratio
+ Control - Tempol 0.3271195 0.03791332 54.78 0.25113252 0.4031065   8.628
+ p.value      p_holm analysis   
+ <0.0001 0.000000000 A-F primary
+
+facility = C:
+ contrast          estimate         SE    df   lower.CL  upper.CL t.ratio
+ Control - Tempol 0.1996142 0.03957870 67.62 0.12062794 0.2786004   5.043
+ p.value      p_holm analysis   
+ <0.0001 0.000007316 A-F primary
+
+facility = D:
+ contrast          estimate         SE    df   lower.CL  upper.CL t.ratio
+ Control - Tempol 0.2699563 0.03791180 54.93 0.19397729 0.3459354   7.121
+ p.value      p_holm analysis   
+ <0.0001 0.000000010 A-F primary
+
+facility = E:
+ contrast          estimate         SE    df   lower.CL  upper.CL t.ratio
+ Control - Tempol 0.2655122 0.03791331 54.82 0.18952671 0.3414976   7.003
+ p.value      p_holm analysis   
+ <0.0001 0.000000011 A-F primary
+
+facility = F:
+ contrast          estimate         SE    df   lower.CL  upper.CL t.ratio
+ Control - Tempol 0.2764970 0.03791331 54.82 0.20051156 0.3524825   7.293
+ p.value      p_holm analysis   
+ <0.0001 0.000000006 A-F primary
+
+Degrees-of-freedom method: kenward-roger 
+Confidence level used: 0.95 
+
+$A_F_A_vs_SPF
+ contrast                        estimate         SE    df   lower.CL
+ A versus mean(SPF facilities) -0.1674637 0.04157483 55.16 -0.2507762
+    upper.CL t.ratio p.value analysis   
+ -0.08415118  -4.028  0.0002 A-F primary
+
+Degrees-of-freedom method: kenward-roger 
+Confidence level used: 0.95 
+
+$leave_one_SPF_out
+ contrast                    estimate         SE    df   lower.CL    upper.CL
+ A vs SPF mean, omitting B -0.1526188 0.04246456 55.37 -0.2377068 -0.06753073
+ A vs SPF mean, omitting C -0.1844951 0.04236948 54.75 -0.2694143 -0.09957590
+ A vs SPF mean, omitting D -0.1669095 0.04246464 55.36 -0.2519980 -0.08182109
+ A vs SPF mean, omitting E -0.1680206 0.04246456 55.37 -0.2531087 -0.08293248
+ A vs SPF mean, omitting F -0.1652744 0.04246456 55.37 -0.2503625 -0.08018627
+ t.ratio p.value     p_holm_5
+  -3.594  0.0007 0.0008735104
+  -4.354 <0.0001 0.0002946337
+  -3.931  0.0002 0.0008735104
+  -3.957  0.0002 0.0008735104
+  -3.892  0.0003 0.0008735104
+
+Degrees-of-freedom method: kenward-roger 
+Confidence level used: 0.95 
+
+$A_E_A_vs_SPF_sensitivity
+ contrast                        estimate         SE    df   lower.CL
+ A versus mean(SPF facilities) -0.1652744 0.04497929 46.12 -0.2558068
+    upper.CL t.ratio p.value analysis       
+ -0.07474199  -3.674  0.0006 A-E sensitivity
+
+Degrees-of-freedom method: kenward-roger 
+Confidence level used: 0.95 
+
+$model_QC
+         analysis    model singular
+1     A-F primary absolute    FALSE
+2     A-F primary relative    FALSE
+3 A-E sensitivity absolute    FALSE
+4 A-E sensitivity relative    FALSE
+

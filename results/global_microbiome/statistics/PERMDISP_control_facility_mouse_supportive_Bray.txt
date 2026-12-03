@@ -1,0 +1,11 @@
+
+Permutation test for homogeneity of multivariate dispersions
+Permutation: free
+Number of permutations: 9999
+
+Response: Distances
+          Df   Sum Sq   Mean Sq      F N.Perm Pr(>F)    
+Groups     5 0.097647 0.0195294 7.5391   9999  1e-04 ***
+Residuals 84 0.217595 0.0025904                         
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
