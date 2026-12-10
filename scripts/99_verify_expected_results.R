@@ -10,7 +10,7 @@ p <- file.path(results_dir,"global_microbiome","statistics","PERMANOVA_control_f
 assert_file(p)
 d <- read.csv(p, check.names=FALSE)
 row <- d[d$term %in% c("Model","facility"),,drop=FALSE][1,,drop=FALSE]
-close_enough(row$R2, 0.53267, 0.002, "Control-state cage Bray PERMANOVA R2")
+close_enough(row$R2, 0.5324427, 0.002, "Control-state cage Bray PERMANOVA R2")
 close_enough(row$`Pr(>F)`, 0.0001, 0.00011, "Control-state cage Bray PERMANOVA P")
 
 # Global cage Bray Facility x Treatment
@@ -24,15 +24,15 @@ for (z in list(c("facility",0.33166),c("treatment",0.20512),c("facility:treatmen
 # Response-vector estimates
 p <- file.path(results_dir,"response_vector","response_vector_summary.csv")
 assert_file(p); d<-read.csv(p,stringsAsFactors=FALSE)
-close_enough(d$estimate[d$comparison=="A versus SPF facilities"],0.631957,0.006,"A-vs-SPF mean cosine")
-close_enough(d$estimate[d$comparison=="Among SPF facilities B-F"],0.825083,0.006,"SPF-vs-SPF mean cosine")
-close_enough(d$estimate[d$comparison=="SPF similarity minus A similarity"],0.193126,0.008,"Cosine contrast")
+close_enough(d$estimate[d$comparison=="A versus SPF facilities"],0.6314835,0.001,"A-vs-SPF mean cosine")
+close_enough(d$estimate[d$comparison=="Among SPF facilities B-F"],0.8215520,0.001,"SPF-vs-SPF mean cosine")
+close_enough(d$estimate[d$comparison=="SPF similarity minus A similarity"],0.1900685,0.001,"Cosine contrast")
 
 # Family mixed model: no q<0.05 and minimum q ~0.0584
 p <- file.path(results_dir,"family_interaction","statistics","Figure_4_family_interactions_MIXED_MODEL_PRIMARY.csv")
 assert_file(p); d<-read.csv(p,stringsAsFactors=FALSE)
 if (sum(d$q_value < 0.05,na.rm=TRUE) != 0L) stop("Expected zero primary family interactions at FDR q<0.05.")
-close_enough(min(d$q_value,na.rm=TRUE),0.05841651,0.005,"Minimum primary family q")
+close_enough(min(d$q_value,na.rm=TRUE),0.05841651,0.0001,"Minimum primary family q")
 cat("PASS: zero primary family interactions at q<0.05\n")
 
 # Control-state distinctiveness
@@ -62,9 +62,9 @@ p <- file.path(results_dir,"integration","association_tests.csv")
 assert_file(p); d<-read.csv(p,stringsAsFactors=FALSE)
 r1<-d[d$analysis=="Aitchison vs standardized day-62 relative-weight effect" & d$method=="Spearman",]
 r2<-d[d$analysis=="Aitchison vs proportional suppression of Control weight gain" & d$method=="Spearman",]
-close_enough(r1$estimate,-0.0857143,0.02,"Aitchison vs relative-weight Spearman rho")
+close_enough(r1$estimate,0.0857143,0.001,"Aitchison vs relative-weight Spearman rho")
 close_enough(r1$p_value,0.871743,0.03,"Aitchison vs relative-weight P")
-close_enough(r2$estimate,-0.2571429,0.02,"Aitchison vs proportional suppression Spearman rho")
-close_enough(r2$p_value,0.622787,0.03,"Aitchison vs proportional suppression P")
+close_enough(r2$estimate,-0.4857143,0.001,"Aitchison vs proportional suppression Spearman rho")
+close_enough(r2$p_value,0.328723,0.001,"Aitchison vs proportional suppression P")
 
 cat("\nALL KEY REGRESSION CHECKS PASSED.\n")

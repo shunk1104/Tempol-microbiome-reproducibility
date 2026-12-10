@@ -29,5 +29,34 @@ cg <- unique(exp[c("cage_id", "facility", "treatment")])
 tab <- with(cg, table(facility, treatment))
 if (!all(dim(tab) == c(6,2)) || any(tab != 3L)) stop("Expected 3 cages per Facility x Treatment group.")
 
+
+# Cross-taxonomic consistency
+for (rank in c("family", "genus")) {
+
+  counts <- as.matrix(x[[paste0(rank, "_counts")]])
+  ra <- as.matrix(x[[paste0(rank, "_relative_abundance")]])
+
+  stopifnot(
+    !anyDuplicated(rownames(counts)),
+    setequal(rownames(counts), rownames(asv))
+  )
+
+  counts <- counts[rownames(asv), , drop = FALSE]
+
+  stopifnot(
+    all(rowSums(counts) == rowSums(asv)),
+    identical(dimnames(ra), dimnames(x[[paste0(rank, "_counts")]]))
+  )
+
+  ra <- ra[rownames(asv), , drop = FALSE]
+  expected_ra <- sweep(counts, 1, rowSums(counts), "/")
+
+  stopifnot(
+    max(abs(ra - expected_ra)) < 1e-10
+  )
+}
+
+cat("ASV, family and genus count consistency passed.\\n")
+
 cat("Processed-input validation passed.\n")
 cat("Samples: 195\nExperimental mice: 180\nCages: 36 (5 mice/cage)\nFinal ASVs: 2129\n")
